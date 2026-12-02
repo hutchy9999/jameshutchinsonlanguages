@@ -34,7 +34,7 @@ const sessionTakeaways = [
   },
   {
     title: "A simple system to stay consistent",
-    description: "Know what to practise and how to track it, even when motivation dips. Book a follow-up and we'll adjust the plan together.",
+    description: "Know what to practise and how to track it, even when motivation dips. We'll adjust the plan together as you go.",
   },
 ];
 
@@ -154,9 +154,19 @@ const Coaching = () => {
         <div className="mx-auto max-w-3xl">
           <div className="text-center">
             <h2 id="session-heading" className="text-[2rem] leading-tight sm:text-4xl">What you'll <span className="text-primary">leave with</span></h2>
-            <p className="mt-3 text-lg text-muted-foreground">Three things, in one hour.</p>
           </div>
-          <ol className="mt-8 space-y-4">
+          <div className="mt-8 rounded-2xl border border-primary/40 bg-card p-6 sm:p-8">
+            <p className="text-sm font-bold uppercase tracking-wider text-primary">Your first call &middot; Free</p>
+            <h3 className="mt-1 text-2xl">20 minute intro call</h3>
+            <p className="mt-2.5 text-lg leading-relaxed text-muted-foreground">
+              We talk about where you're moving, what's making it feel difficult and what would help most. There's no obligation to continue.
+            </p>
+          </div>
+          <div className="mt-10 text-center">
+            <p className="text-sm font-bold uppercase tracking-wider text-primary">If you'd like to continue &middot; Paid session</p>
+            <h3 className="mt-1 text-2xl">In your 60 minute session, you'll leave with three things</h3>
+          </div>
+          <ol className="mt-6 space-y-4">
             {sessionTakeaways.map(({ title, description }, index) => (
               <li key={title} className="grid grid-cols-[2.75rem_1fr] items-start gap-4 rounded-2xl border bg-card p-5 sm:grid-cols-[3rem_1fr] sm:gap-5 sm:p-6">
                 <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/15 text-xl font-bold text-primary sm:h-12 sm:w-12">{index + 1}</span>
@@ -168,7 +178,7 @@ const Coaching = () => {
             ))}
           </ol>
           <div className="mt-4 rounded-2xl border bg-card p-6 sm:p-8">
-            <p className="text-sm font-bold uppercase tracking-wider text-primary">Included with your session</p>
+            <p className="text-sm font-bold uppercase tracking-wider text-primary">Included with your paid sessions</p>
             <h3 className="mt-1 text-2xl">Free access to Voco</h3>
             <p className="mt-2.5 text-lg leading-relaxed text-muted-foreground">
               Voco is a platform I built for practising speaking another language in a relaxed environment. After our call, you'll use it to rehearse the situations we picked together, like calling a landlord or chatting to a new neighbour.
