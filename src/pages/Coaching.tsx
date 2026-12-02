@@ -14,7 +14,6 @@ import { Button } from "@/components/ui/button";
 const CALENDLY_BOOKING_URL = "https://calendly.com/james-jameshutchinsonlanguages/language-coaching";
 const priceAmount = "£40";
 const priceUnit = "per 60 minute session";
-const sessionPrice = `${priceAmount} ${priceUnit}`;
 const bookingButtonClass = "h-auto min-h-12 w-full whitespace-normal bg-primary px-4 py-3.5 text-lg font-bold text-background hover:bg-primary/90 sm:w-auto sm:px-8 sm:py-2 sm:text-sm";
 
 const movingAbroadWorries = [
@@ -62,7 +61,7 @@ const faqs = [
   },
   {
     question: "Do I have to commit to more sessions?",
-    answer: `No. It's ${sessionPrice}. We'll use that hour to make a plan you can get started on yourself.`,
+    answer: "No. Your first session is 20 minutes and it's free. After that, sessions are £40 per hour, or the equivalent in your currency, and only if you'd like to continue. We'll use that time to make a plan you can get started on yourself.",
   },
   {
     question: "How often should I do this?",
