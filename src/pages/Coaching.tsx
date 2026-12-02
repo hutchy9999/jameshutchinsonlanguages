@@ -109,7 +109,7 @@ const Coaching = () => {
                 Feel more at home <span className="mt-1 block text-primary sm:mt-0 sm:inline">when you move abroad.</span>
               </h1>
               <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-foreground/90 sm:mt-5">
-                Being able to ask for help, chat to a neighbour or join in at dinner can change how a new place feels. If you don't know the language, it can feel isolating and make day-to-day tasks very difficult. I help you feel ready to have those conversations.
+                Being in a country where you don't know the language can feel isolating and make everyday tasks difficult. This is where I come in.
               </p>
             </div>
             <video
