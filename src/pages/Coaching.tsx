@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 
 const CALENDLY_BOOKING_URL = "https://calendly.com/james-jameshutchinsonlanguages/language-coaching";
 const priceAmount = "£40";
-const priceUnit = "per 60-minute session";
+const priceUnit = "per 60 minute session";
 const sessionPrice = `${priceAmount} ${priceUnit}`;
 const bookingButtonClass = "h-auto min-h-12 w-full whitespace-normal bg-primary px-4 py-3.5 text-lg font-bold text-background hover:bg-primary/90 sm:w-auto sm:px-8 sm:py-2 sm:text-sm";
 
@@ -40,7 +40,7 @@ const sessionTakeaways = [
 ];
 
 const offerIncludes = [
-  { title: "A 60-minute one-to-one session", detail: " built around your situation" },
+  { title: "A 60 minute one-to-one session", detail: " built around your situation" },
   { title: "Clarity on what's holding you back", detail: "" },
   { title: "A personalised roadmap", detail: " with priorities and milestones" },
   { title: "A simple system", detail: " to stay consistent and track progress" },
@@ -127,7 +127,7 @@ const Coaching = () => {
               <Button asChild size="lg" className={bookingButtonClass}>
                 <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_1")}>Book free session <ArrowRight aria-hidden="true" /></a>
               </Button>
-              <p className="mt-3 text-center text-sm text-muted-foreground sm:text-left">Your first 20-minute intro call is free</p>
+              <p className="mt-3 text-center text-sm text-muted-foreground sm:text-left">Your first 20 minute intro call is free</p>
             </div>
           </div>
         </div>
