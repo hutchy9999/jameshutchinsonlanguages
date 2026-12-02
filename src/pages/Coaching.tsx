@@ -125,8 +125,9 @@ const Coaching = () => {
             />
             <div className="-mt-2 md:col-start-1 md:row-start-2 md:mt-7 md:self-start">
               <Button asChild size="lg" className={bookingButtonClass}>
-                <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_1")}>Choose a time <ArrowRight aria-hidden="true" /></a>
+                <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_1")}>Book free session <ArrowRight aria-hidden="true" /></a>
               </Button>
+              <p className="mt-3 text-center text-sm text-muted-foreground sm:text-left">Your first 20-minute introductory call is free</p>
             </div>
           </div>
         </div>
@@ -176,7 +177,7 @@ const Coaching = () => {
           </div>
           <div className="mt-8 text-center">
             <Button asChild size="lg" className={bookingButtonClass}>
-              <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_2")}>Choose a time <ArrowRight aria-hidden="true" /></a>
+              <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_2")}>Book free session <ArrowRight aria-hidden="true" /></a>
             </Button>
           </div>
         </div>
@@ -212,6 +213,7 @@ const Coaching = () => {
               <span className="block text-6xl font-extrabold leading-none tracking-tight sm:text-7xl">{priceAmount}</span>
               <span className="mt-2 block text-lg text-muted-foreground">{priceUnit}</span>
             </p>
+            <p className="mt-3 text-center text-lg font-semibold text-primary">Your first session is 20 minutes and it's free.</p>
             <p className="mx-auto mb-7 mt-5 max-w-md text-center text-muted-foreground">
               One hour to work out what to practise, and a plan you can start on straight away.
             </p>
@@ -226,7 +228,7 @@ const Coaching = () => {
               ))}
             </ul>
             <Button asChild size="lg" className={`${bookingButtonClass} mx-auto flex max-w-md`}>
-              <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_3")}>Choose a time <ArrowRight aria-hidden="true" /></a>
+              <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_3")}>Book free session <ArrowRight aria-hidden="true" /></a>
             </Button>
             <p className="mt-4 text-center text-sm text-muted-foreground">No commitment to more sessions</p>
           </div>
