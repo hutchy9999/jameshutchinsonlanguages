@@ -109,7 +109,7 @@ const Coaching = () => {
                 Feel more at home <span className="mt-1 block text-primary sm:mt-0 sm:inline">when you move abroad.</span>
               </h1>
               <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-foreground/90 sm:mt-5">
-                Being able to ask for help, chat to a neighbour or join in at dinner can change how a new place feels. I help you feel ready to have those conversations.
+                Being able to ask for help, chat to a neighbour or join in at dinner can change how a new place feels. If you don't know the language, it can feel isolating and make day-to-day tasks very difficult. I help you feel ready to have those conversations.
               </p>
             </div>
             <video
@@ -209,11 +209,12 @@ const Coaching = () => {
           </p>
           <div className="mt-8 rounded-2xl border border-primary/40 bg-gradient-hero px-5 py-8 text-left shadow-book sm:p-10">
             <h3 className="text-center text-2xl sm:text-3xl">Your one-to-one coaching session</h3>
-            <p className="mt-4 text-center">
+            <p className="mt-4 text-center text-xl font-semibold text-primary sm:text-2xl">Your first session is 20 minutes and it's free.</p>
+            <p className="mt-6 text-center text-lg text-muted-foreground">If you'd like to continue after that, each session is:</p>
+            <p className="mt-2 text-center">
               <span className="block text-6xl font-extrabold leading-none tracking-tight sm:text-7xl">{priceAmount}</span>
               <span className="mt-2 block text-lg text-muted-foreground">{priceUnit}</span>
             </p>
-            <p className="mt-3 text-center text-lg font-semibold text-primary">Your first session is 20 minutes and it's free.</p>
             <p className="mx-auto mb-7 mt-5 max-w-md text-center text-muted-foreground">
               One hour to work out what to practise, and a plan you can start on straight away.
             </p>
