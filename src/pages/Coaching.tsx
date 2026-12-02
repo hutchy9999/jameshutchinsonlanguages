@@ -127,7 +127,7 @@ const Coaching = () => {
               <Button asChild size="lg" className={bookingButtonClass}>
                 <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_1")}>Book free session <ArrowRight aria-hidden="true" /></a>
               </Button>
-              <p className="mt-3 text-center text-sm text-muted-foreground sm:text-left">Your first 20-minute introductory call is free</p>
+              <p className="mt-3 text-center text-sm text-muted-foreground sm:text-left">Your first 20-minute intro call is free</p>
             </div>
           </div>
         </div>
