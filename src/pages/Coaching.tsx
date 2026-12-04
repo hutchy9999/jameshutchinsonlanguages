@@ -23,6 +23,13 @@ const movingAbroadWorries = [
   "I've got a move to organise. When am I supposed to fit in language practice?",
 ];
 
+const introCallTakeaways = [
+  "A clear view of your goals and timeframe",
+  "Clarity on where you're struggling and what's getting in the way",
+  "Practical ways to improve your approach",
+  "A feel for how I can help, so you can decide if we're a good fit",
+];
+
 const sessionTakeaways = [
   {
     title: "Clarity on what's holding you back",
@@ -159,8 +166,19 @@ const Coaching = () => {
             <p className="text-sm font-bold uppercase tracking-wider text-primary">Your first call &middot; Free</p>
             <h3 className="mt-1 text-2xl">20 minute intro call</h3>
             <p className="mt-2.5 text-lg leading-relaxed text-muted-foreground">
-              We'll talk about your language goals, what you're struggling with and your timeline if you have one.
+              A relaxed video call to talk about your language goals, what you're struggling with and your timeline if you have one. You'll leave with:
             </p>
+            <ul className="mt-5 space-y-3.5">
+              {introCallTakeaways.map((item) => (
+                <li key={item} className="flex items-start gap-3.5 leading-relaxed text-foreground/90">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/20">
+                    <Check aria-hidden="true" className="h-3.5 w-3.5 text-primary" />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-muted-foreground">No obligation to book a paid session, and no subscription or commitment.</p>
           </div>
           <div className="mt-10 text-center">
             <p className="text-sm font-bold uppercase tracking-wider text-primary">If you'd like to continue &middot; Paid session</p>
