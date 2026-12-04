@@ -13,8 +13,7 @@ import { Button } from "@/components/ui/button";
 
 const CALENDLY_BOOKING_URL = "https://calendly.com/james-jameshutchinsonlanguages/language-coaching";
 const priceAmount = "£40";
-const priceUnit = "per 60-minute session";
-const sessionPrice = `${priceAmount} ${priceUnit}`;
+const priceUnit = "per 60 minute session";
 const bookingButtonClass = "h-auto min-h-12 w-full whitespace-normal bg-primary px-4 py-3.5 text-lg font-bold text-background hover:bg-primary/90 sm:w-auto sm:px-8 sm:py-2 sm:text-sm";
 
 const movingAbroadWorries = [
@@ -35,12 +34,12 @@ const sessionTakeaways = [
   },
   {
     title: "A simple system to stay consistent",
-    description: "Know what to practise and how to track it, even when motivation dips. Book a follow-up and we'll adjust the plan together.",
+    description: "Know what to practise and how to track it, even when motivation dips. We'll adjust the plan together as you go.",
   },
 ];
 
 const offerIncludes = [
-  { title: "A 60-minute one-to-one session", detail: " built around your situation" },
+  { title: "A 60 minute one-to-one session", detail: " built around your situation" },
   { title: "Clarity on what's holding you back", detail: "" },
   { title: "A personalised roadmap", detail: " with priorities and milestones" },
   { title: "A simple system", detail: " to stay consistent and track progress" },
@@ -62,7 +61,7 @@ const faqs = [
   },
   {
     question: "Do I have to commit to more sessions?",
-    answer: `No. It's ${sessionPrice}. We'll use that hour to make a plan you can get started on yourself.`,
+    answer: "No. Your first session is 20 minutes and it's free. After that, sessions are £40 per hour, or the equivalent in your currency, and only if you'd like to continue. We'll use that time to make a plan you can get started on yourself.",
   },
   {
     question: "How often should I do this?",
@@ -109,7 +108,7 @@ const Coaching = () => {
                 Feel more at home <span className="mt-1 block text-primary sm:mt-0 sm:inline">when you move abroad.</span>
               </h1>
               <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-foreground/90 sm:mt-5">
-                Being able to ask for help, chat to a neighbour or join in at dinner can change how a new place feels. I help you feel ready to have those conversations.
+                Being in a country where you don't know the language can feel isolating and make everyday tasks difficult. This is where I come in.
               </p>
             </div>
             <video
@@ -125,8 +124,9 @@ const Coaching = () => {
             />
             <div className="-mt-2 md:col-start-1 md:row-start-2 md:mt-7 md:self-start">
               <Button asChild size="lg" className={bookingButtonClass}>
-                <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_1")}>Choose a time <ArrowRight aria-hidden="true" /></a>
+                <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_1")}>Book free session <ArrowRight aria-hidden="true" /></a>
               </Button>
+              <p className="mt-3 text-center text-sm text-muted-foreground sm:text-left">Your first 20 minute intro call is free</p>
             </div>
           </div>
         </div>
@@ -154,9 +154,19 @@ const Coaching = () => {
         <div className="mx-auto max-w-3xl">
           <div className="text-center">
             <h2 id="session-heading" className="text-[2rem] leading-tight sm:text-4xl">What you'll <span className="text-primary">leave with</span></h2>
-            <p className="mt-3 text-lg text-muted-foreground">Three things, in one hour.</p>
           </div>
-          <ol className="mt-8 space-y-4">
+          <div className="mt-8 rounded-2xl border border-primary/40 bg-card p-6 sm:p-8">
+            <p className="text-sm font-bold uppercase tracking-wider text-primary">Your first call &middot; Free</p>
+            <h3 className="mt-1 text-2xl">20 minute intro call</h3>
+            <p className="mt-2.5 text-lg leading-relaxed text-muted-foreground">
+              We'll talk about your language goals, what you're struggling with and your timeline if you have one.
+            </p>
+          </div>
+          <div className="mt-10 text-center">
+            <p className="text-sm font-bold uppercase tracking-wider text-primary">If you'd like to continue &middot; Paid session</p>
+            <h3 className="mt-1 text-2xl">In your 60 minute session, you'll leave with three things</h3>
+          </div>
+          <ol className="mt-6 space-y-4">
             {sessionTakeaways.map(({ title, description }, index) => (
               <li key={title} className="grid grid-cols-[2.75rem_1fr] items-start gap-4 rounded-2xl border bg-card p-5 sm:grid-cols-[3rem_1fr] sm:gap-5 sm:p-6">
                 <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/15 text-xl font-bold text-primary sm:h-12 sm:w-12">{index + 1}</span>
@@ -168,7 +178,7 @@ const Coaching = () => {
             ))}
           </ol>
           <div className="mt-4 rounded-2xl border bg-card p-6 sm:p-8">
-            <p className="text-sm font-bold uppercase tracking-wider text-primary">Included with your session</p>
+            <p className="text-sm font-bold uppercase tracking-wider text-primary">Included with your paid sessions</p>
             <h3 className="mt-1 text-2xl">Free access to Voco</h3>
             <p className="mt-2.5 text-lg leading-relaxed text-muted-foreground">
               Voco is a platform I built for practising speaking another language in a relaxed environment. After our call, you'll use it to rehearse the situations we picked together, like calling a landlord or chatting to a new neighbour.
@@ -176,7 +186,7 @@ const Coaching = () => {
           </div>
           <div className="mt-8 text-center">
             <Button asChild size="lg" className={bookingButtonClass}>
-              <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_2")}>Choose a time <ArrowRight aria-hidden="true" /></a>
+              <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_2")}>Book free session <ArrowRight aria-hidden="true" /></a>
             </Button>
           </div>
         </div>
@@ -208,7 +218,9 @@ const Coaching = () => {
           </p>
           <div className="mt-8 rounded-2xl border border-primary/40 bg-gradient-hero px-5 py-8 text-left shadow-book sm:p-10">
             <h3 className="text-center text-2xl sm:text-3xl">Your one-to-one coaching session</h3>
-            <p className="mt-4 text-center">
+            <p className="mt-4 text-center text-xl font-semibold text-primary sm:text-2xl">Your first session is 20 minutes and it's free.</p>
+            <p className="mt-6 text-center text-lg text-muted-foreground">If you'd like to continue after that, each session is:</p>
+            <p className="mt-2 text-center">
               <span className="block text-6xl font-extrabold leading-none tracking-tight sm:text-7xl">{priceAmount}</span>
               <span className="mt-2 block text-lg text-muted-foreground">{priceUnit}</span>
             </p>
@@ -226,7 +238,7 @@ const Coaching = () => {
               ))}
             </ul>
             <Button asChild size="lg" className={`${bookingButtonClass} mx-auto flex max-w-md`}>
-              <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_3")}>Choose a time <ArrowRight aria-hidden="true" /></a>
+              <a href={CALENDLY_BOOKING_URL} onClick={() => trackCoaching("booking_button_3")}>Book free session <ArrowRight aria-hidden="true" /></a>
             </Button>
             <p className="mt-4 text-center text-sm text-muted-foreground">No commitment to more sessions</p>
           </div>
