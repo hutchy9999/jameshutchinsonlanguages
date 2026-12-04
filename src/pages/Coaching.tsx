@@ -49,15 +49,15 @@ const offerIncludes = [
 const faqs = [
   {
     question: "Can I book if I'm starting from scratch?",
-    answer: "Yes. We'll start with the first few conversations you're likely to have and work out what you can practise now. If you've already been learning for a while, we can focus on where you tend to get stuck.",
+    answer: "Yes. On the free 20 minute intro call, we'll talk about where you are now. If you carry on with paid sessions, we'll start with the first few conversations you're likely to have and work out what you can practise now. If you've already been learning for a while, we can focus on where you tend to get stuck.",
   },
   {
-    question: "What language is the session in?",
-    answer: "We'll talk in English. Whatever language you're learning, I'll help you decide what to practise, how to get more comfortable speaking and how to fit it into your week.",
+    question: "What language are the sessions in?",
+    answer: "We'll talk in English, on the intro call and in paid sessions. Whatever language you're learning, I'll help you decide what to practise, how to get more comfortable speaking and how to fit it into your week.",
   },
   {
     question: "What should I bring?",
-    answer: "Just an idea of where you're moving and when. If there's a conversation you keep worrying about, bring that too. It gives us somewhere concrete to start.",
+    answer: "For your intro call, just an idea of your language goals and where you're moving and when, if you have a date. If there's a conversation you keep worrying about, bring that too. It gives us somewhere concrete to start.",
   },
   {
     question: "Do I have to commit to more sessions?",
@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     question: "How often should I do this?",
-    answer: "That's up to you. Each session is 1 hour and for the first session, we'll dive into your roadmap and your routine going forwards. After that, you could have a session once a week or as often as you like, so that we can work together and keep you on track and help you overcome any struggles you have.",
+    answer: "That's up to you. Your first call is a free 20 minute intro call. If you'd like to continue, paid sessions are 1 hour, and in the first one we'll dive into your roadmap and your routine going forwards. After that, you could have a session once a week or as often as you like, so that we can work together and keep you on track and help you overcome any struggles you have.",
   },
 ];
 
@@ -181,7 +181,7 @@ const Coaching = () => {
             <p className="text-sm font-bold uppercase tracking-wider text-primary">Included with your paid sessions</p>
             <h3 className="mt-1 text-2xl">Free access to Voco</h3>
             <p className="mt-2.5 text-lg leading-relaxed text-muted-foreground">
-              Voco is a platform I built for practising speaking another language in a relaxed environment. After our call, you'll use it to rehearse the situations we picked together, like calling a landlord or chatting to a new neighbour.
+              Voco is a platform I built for practising speaking another language in a relaxed environment. After a paid session, you'll use it to rehearse the situations we picked together, like calling a landlord or chatting to a new neighbour.
             </p>
           </div>
           <div className="mt-8 text-center">
