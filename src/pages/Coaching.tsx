@@ -159,7 +159,7 @@ const Coaching = () => {
             <p className="text-sm font-bold uppercase tracking-wider text-primary">Your first call &middot; Free</p>
             <h3 className="mt-1 text-2xl">20 minute intro call</h3>
             <p className="mt-2.5 text-lg leading-relaxed text-muted-foreground">
-              We talk about where you're moving, what's making it feel difficult and what would help most. There's no obligation to continue.
+              We'll talk about your language goals, what you're struggling with and your timeline if you have one.
             </p>
           </div>
           <div className="mt-10 text-center">
