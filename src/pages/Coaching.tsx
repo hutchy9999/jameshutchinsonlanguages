@@ -262,14 +262,14 @@ const Coaching = () => {
             <p className="mt-4 text-center text-sm text-muted-foreground">No commitment to more sessions</p>
           </div>
           <p className="mt-6 text-muted-foreground">
-            Not sure yet?{" "}
+            For more advice on language learning,{" "}
             <a
               href={YOUTUBE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-1.5 rounded-sm font-medium underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-sm font-medium underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0"
             >
-              Watch my videos on YouTube <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /><span className="sr-only">(opens in a new tab)</span>
+              visit my YouTube channel <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /><span className="sr-only">(opens in a new tab)</span>
             </a>
           </p>
         </div>
