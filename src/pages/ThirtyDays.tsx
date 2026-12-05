@@ -4,6 +4,8 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getCourseVisitorId, trackCourseVisit } from "@/lib/courseAnalytics";
+import { getMarketingConsent, loadMetaPixel, setMarketingConsent, trackMetaLead } from "@/lib/metaPixel";
+import { MarketingConsentBar } from "@/components/MarketingConsentBar";
 
 const signupEndpoint = "https://language-course-signup-production.up.railway.app/subscribe";
 
@@ -13,15 +15,25 @@ const ThirtyDays = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState<"subscribed" | "confirmation" | null>(null);
+  const [consent, setConsent] = useState(getMarketingConsent);
+  const [barOpen, setBarOpen] = useState(false);
   const submitting = useRef(false);
   const successHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     trackCourseVisit();
+    if (getMarketingConsent() === "granted") loadMetaPixel();
     const previousTitle = document.title;
     document.title = "30 Days and 30 Ways | James Hutchinson Languages";
     return () => { document.title = previousTitle; };
   }, []);
+
+  const chooseConsent = (choice: "granted" | "denied") => {
+    setMarketingConsent(choice);
+    setConsent(choice);
+    setBarOpen(false);
+    if (choice === "granted") loadMetaPixel();
+  };
 
   useEffect(() => {
     if (success) successHeading.current?.focus();
@@ -56,6 +68,7 @@ const ThirtyDays = () => {
           : "We couldn't sign you up just now. Please try again.");
         return;
       }
+      trackMetaLead();
       setSuccess(result.confirmationRequired ? "confirmation" : "subscribed");
       setEmail("");
     } catch {
@@ -68,7 +81,7 @@ const ThirtyDays = () => {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-hero px-5 [overflow-wrap:anywhere] sm:px-8">
+    <main className={`min-h-screen bg-gradient-hero px-5 [overflow-wrap:anywhere] sm:px-8 ${consent === null || barOpen ? "pb-44 sm:pb-28" : ""}`}>
       <div className="mx-auto max-w-3xl pb-12 sm:pb-16">
         <header className="py-4 sm:py-10">
           <Link to="/" className="inline-flex min-h-11 items-center rounded-sm text-base font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -130,8 +143,13 @@ const ThirtyDays = () => {
             </>
           )}
         </section>
-        <footer className="pt-7 text-sm text-muted-foreground">James Hutchinson Languages</footer>
+        <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-7 text-sm text-muted-foreground">
+          <span>James Hutchinson Languages</span>
+          <Link to="/privacy" className="inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Privacy</Link>
+          <button type="button" className="min-h-11 rounded-sm underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => setBarOpen(true)}>Ad tracking choices</button>
+        </footer>
       </div>
+      {(consent === null || barOpen) && <MarketingConsentBar onChoose={chooseConsent} />}
     </main>
   );
 };
