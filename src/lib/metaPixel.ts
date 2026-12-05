@@ -24,10 +24,27 @@ export function loadMetaPixel() {
   } catch { /* Tracking must never stop the page from working. */ }
 }
 
+const consentKey = "jhl_marketing_consent";
+export type MarketingConsent = "granted" | "denied" | null;
+
+export function getMarketingConsent(): MarketingConsent {
+  try {
+    const saved = localStorage.getItem(consentKey);
+    return saved === "granted" || saved === "denied" ? saved : null;
+  } catch { return null; }
+}
+
+export function setMarketingConsent(choice: "granted" | "denied") {
+  try { localStorage.setItem(consentKey, choice); } catch { /* The choice still applies for this visit. */ }
+  // If the pixel is already running on this page, tell it the choice changed.
+  try { window.fbq?.("consent", choice === "granted" ? "grant" : "revoke"); } catch { /* Optional. */ }
+}
+
 let leadSent = false;
 
 // One Lead per visit, even if the signup were somehow submitted twice.
 export function trackMetaLead() {
-  if (leadSent) return;
-  try { window.fbq?.("track", "Lead"); leadSent = true; } catch { /* Tracking is optional for the visitor. */ }
+  if (leadSent || getMarketingConsent() !== "granted") return;
+  // Without consent the pixel was never loaded, so there is nothing to send.
+  try { if (window.fbq) { window.fbq("track", "Lead"); leadSent = true; } } catch { /* Tracking is optional for the visitor. */ }
 }
