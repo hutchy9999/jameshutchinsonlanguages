@@ -81,7 +81,7 @@ const ThirtyDays = () => {
   };
 
   return (
-    <main className={`min-h-screen bg-gradient-hero px-5 [overflow-wrap:anywhere] sm:px-8 ${consent === null || barOpen ? "pb-52 sm:pb-32" : ""}`}>
+    <main className={`min-h-screen bg-gradient-hero px-5 [overflow-wrap:anywhere] sm:px-8 ${consent === null || barOpen ? "pb-44 sm:pb-28" : ""}`}>
       <div className="mx-auto max-w-3xl pb-12 sm:pb-16">
         <header className="py-4 sm:py-10">
           <Link to="/" className="inline-flex min-h-11 items-center rounded-sm text-base font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -145,6 +145,7 @@ const ThirtyDays = () => {
         </section>
         <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-7 text-sm text-muted-foreground">
           <span>James Hutchinson Languages</span>
+          <Link to="/privacy" className="inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Privacy</Link>
           <button type="button" className="min-h-11 rounded-sm underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => setBarOpen(true)}>Ad tracking choices</button>
         </footer>
       </div>
