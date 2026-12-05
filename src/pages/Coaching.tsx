@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect } from "react";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ExternalLink } from "lucide-react";
 import { Link, useLocation, useNavigationType } from "react-router-dom";
 import { CoachingAbout } from "@/components/CoachingAbout";
 import { trackCoaching } from "@/lib/coachingAnalytics";
@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 const CALENDLY_BOOKING_URL = "https://calendly.com/james-jameshutchinsonlanguages/language-coaching";
+const YOUTUBE_URL = "https://www.youtube.com/@jameshutchinsonlangs";
 const priceAmount = "£40";
 const priceUnit = "per 60 minute session";
 const bookingButtonClass = "h-auto min-h-12 w-full whitespace-normal bg-primary px-4 py-3.5 text-lg font-bold text-background hover:bg-primary/90 sm:w-auto sm:px-8 sm:py-2 sm:text-sm";
@@ -260,6 +261,17 @@ const Coaching = () => {
             </Button>
             <p className="mt-4 text-center text-sm text-muted-foreground">No commitment to more sessions</p>
           </div>
+          <p className="mt-6 text-muted-foreground">
+            Not sure yet?{" "}
+            <a
+              href={YOUTUBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center gap-1.5 rounded-sm font-medium underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0"
+            >
+              Watch my videos on YouTube <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /><span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </p>
         </div>
       </section>
     </main>
