@@ -4,6 +4,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getCourseVisitorId, trackCourseVisit } from "@/lib/courseAnalytics";
+import { loadMetaPixel, trackMetaLead } from "@/lib/metaPixel";
 
 const signupEndpoint = "https://language-course-signup-production.up.railway.app/subscribe";
 
@@ -18,6 +19,7 @@ const ThirtyDays = () => {
 
   useEffect(() => {
     trackCourseVisit();
+    loadMetaPixel();
     const previousTitle = document.title;
     document.title = "30 Days and 30 Ways | James Hutchinson Languages";
     return () => { document.title = previousTitle; };
@@ -56,6 +58,7 @@ const ThirtyDays = () => {
           : "We couldn't sign you up just now. Please try again.");
         return;
       }
+      trackMetaLead();
       setSuccess(result.confirmationRequired ? "confirmation" : "subscribed");
       setEmail("");
     } catch {
