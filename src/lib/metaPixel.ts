@@ -24,6 +24,10 @@ export function loadMetaPixel() {
   } catch { /* Tracking must never stop the page from working. */ }
 }
 
+let leadSent = false;
+
+// One Lead per visit, even if the signup were somehow submitted twice.
 export function trackMetaLead() {
-  try { window.fbq?.("track", "Lead"); } catch { /* Tracking is optional for the visitor. */ }
+  if (leadSent) return;
+  try { window.fbq?.("track", "Lead"); leadSent = true; } catch { /* Tracking is optional for the visitor. */ }
 }
