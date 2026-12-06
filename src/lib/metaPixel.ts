@@ -27,7 +27,13 @@ export function loadMetaPixel() {
 const consentKey = "jhl_marketing_consent";
 export type MarketingConsent = "granted" | "denied" | null;
 
+// The choice made during this visit. It is checked first, so a blocked or
+// failing localStorage can never drop a Lead after the visitor accepted, and
+// a later decline always wins. Nothing is ever assumed to be granted.
+let memoryConsent: MarketingConsent = null;
+
 export function getMarketingConsent(): MarketingConsent {
+  if (memoryConsent) return memoryConsent;
   try {
     const saved = localStorage.getItem(consentKey);
     return saved === "granted" || saved === "denied" ? saved : null;
@@ -35,6 +41,7 @@ export function getMarketingConsent(): MarketingConsent {
 }
 
 export function setMarketingConsent(choice: "granted" | "denied") {
+  memoryConsent = choice;
   try { localStorage.setItem(consentKey, choice); } catch { /* The choice still applies for this visit. */ }
   // If the pixel is already running on this page, tell it the choice changed.
   try { window.fbq?.("consent", choice === "granted" ? "grant" : "revoke"); } catch { /* Optional. */ }
