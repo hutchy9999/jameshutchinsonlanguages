@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { getCourseVisitorId, trackCourseVisit } from "@/lib/courseAnalytics";
+import { getCourseVisitorId, trackCourseConsent, trackCourseVisit } from "@/lib/courseAnalytics";
 import { getMarketingConsent, loadMetaPixel, setMarketingConsent, trackMetaLead } from "@/lib/metaPixel";
 import { MarketingConsentBar } from "@/components/MarketingConsentBar";
 
@@ -23,6 +23,7 @@ const ThirtyDays = () => {
   useEffect(() => {
     trackCourseVisit();
     if (getMarketingConsent() === "granted") loadMetaPixel();
+    if (getMarketingConsent() === null) trackCourseConsent("shown");
     const previousTitle = document.title;
     document.title = "30 Days and 30 Ways | James Hutchinson Languages";
     return () => { document.title = previousTitle; };
@@ -30,6 +31,7 @@ const ThirtyDays = () => {
 
   const chooseConsent = (choice: "granted" | "denied") => {
     setMarketingConsent(choice);
+    trackCourseConsent(choice);
     setConsent(choice);
     setBarOpen(false);
     if (choice === "granted") loadMetaPixel();
