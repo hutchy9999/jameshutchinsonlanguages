@@ -20,13 +20,6 @@ const sections: { heading: string; body: string[] }[] = [
     ],
   },
   {
-    heading: "Advertising measurement (your choice)",
-    body: [
-      "On the course page I ask whether I can use a tool from Meta, the company behind Facebook and Instagram. If you accept, it tells Meta that you visited the page and, if you sign up, that you did, so I can see which of my adverts are working and show them to more people like you. Meta may link this to your Facebook or Instagram account if you have one.",
-      "If you decline, nothing is sent to Meta, and you can still sign up for the course. You can change your choice at any time using \"Ad tracking choices\" at the bottom of the course page.",
-    ],
-  },
-  {
     heading: "Understanding how the site is used",
     body: ["I use Hotjar to see how visitors use these pages, for example where people click and how far they scroll. It helps me make the pages clearer. Hotjar has its own privacy policy."],
   },
