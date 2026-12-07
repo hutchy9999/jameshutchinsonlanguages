@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { getCourseVisitorId, trackCourseConsent, trackCourseVisit } from "@/lib/courseAnalytics";
 import { getMarketingConsent, loadMetaPixel, setMarketingConsent, trackMetaLead } from "@/lib/metaPixel";
 import { MarketingConsentBar } from "@/components/MarketingConsentBar";
+import { EmailMarketingConsentBar } from "@/components/EmailMarketingConsentBar";
+import { getEmailMarketingConsent, setEmailMarketingConsent } from "@/lib/emailMarketingConsent";
 
 const signupEndpoint = "https://language-course-signup-production.up.railway.app/subscribe";
 
@@ -17,6 +19,7 @@ const ThirtyDays = () => {
   const [success, setSuccess] = useState<"subscribed" | "confirmation" | null>(null);
   const [consent, setConsent] = useState(getMarketingConsent);
   const [barOpen, setBarOpen] = useState(false);
+  const [emailConsent, setEmailConsent] = useState(getEmailMarketingConsent);
   const submitting = useRef(false);
   const successHeading = useRef<HTMLHeadingElement>(null);
 
@@ -35,6 +38,11 @@ const ThirtyDays = () => {
     setConsent(choice);
     setBarOpen(false);
     if (choice === "granted") loadMetaPixel();
+  };
+
+  const chooseEmailConsent = (choice: "granted" | "denied") => {
+    setEmailMarketingConsent(choice);
+    setEmailConsent(choice);
   };
 
   useEffect(() => {
@@ -59,7 +67,7 @@ const ThirtyDays = () => {
       const response = await fetch(signupEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: address, website, visitor_id: getCourseVisitorId() }),
+        body: JSON.stringify({ email: address, website, visitor_id: getCourseVisitorId(), marketing_emails_consent: getEmailMarketingConsent() === "granted" }),
         credentials: "omit",
         signal: controller.signal,
       });
@@ -83,7 +91,7 @@ const ThirtyDays = () => {
   };
 
   return (
-    <main className={`min-h-screen bg-gradient-hero px-5 [overflow-wrap:anywhere] sm:px-8 ${consent === null || barOpen ? "pb-44 sm:pb-28" : ""}`}>
+    <main className={`min-h-screen bg-gradient-hero px-5 [overflow-wrap:anywhere] sm:px-8 ${consent === null || barOpen || emailConsent === null ? "pb-44 sm:pb-28" : ""}`}>
       <div className="mx-auto max-w-3xl pb-12 sm:pb-16">
         <header className="py-4 sm:py-10">
           <Link to="/" className="inline-flex min-h-11 items-center rounded-sm text-base font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -153,6 +161,7 @@ const ThirtyDays = () => {
       </div>
       {/* Kept in the page but visually hidden; consent is assumed (see ASSUME_CONSENT in metaPixel.ts). */}
       <MarketingConsentBar onChoose={chooseConsent} hidden={!(consent === null || barOpen)} />
+      {emailConsent === null && <EmailMarketingConsentBar onChoose={chooseEmailConsent} />}
     </main>
   );
 };
