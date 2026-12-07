@@ -32,18 +32,12 @@ export type MarketingConsent = "granted" | "denied" | null;
 // a later decline always wins. Nothing is ever assumed to be granted.
 let memoryConsent: MarketingConsent = null;
 
-// Consent is handled outside the banner, so visitors with no saved choice are
-// treated as opted in. An explicit "denied" is still honoured. Set to false to
-// go back to opt-in via the banner.
-export const ASSUME_CONSENT = true;
-
 export function getMarketingConsent(): MarketingConsent {
   if (memoryConsent) return memoryConsent;
   try {
     const saved = localStorage.getItem(consentKey);
-    if (saved === "granted" || saved === "denied") return saved;
-  } catch { /* Fall through to the default. */ }
-  return ASSUME_CONSENT ? "granted" : null;
+    return saved === "granted" || saved === "denied" ? saved : null;
+  } catch { return null; }
 }
 
 export function setMarketingConsent(choice: "granted" | "denied") {

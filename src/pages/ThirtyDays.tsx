@@ -151,8 +151,7 @@ const ThirtyDays = () => {
           <button type="button" className="min-h-11 rounded-sm underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => setBarOpen(true)}>Ad tracking choices</button>
         </footer>
       </div>
-      {/* Kept in the page but visually hidden; consent is assumed (see ASSUME_CONSENT in metaPixel.ts). */}
-      <MarketingConsentBar onChoose={chooseConsent} hidden={!(consent === null || barOpen)} />
+      {(consent === null || barOpen) && <MarketingConsentBar onChoose={chooseConsent} />}
     </main>
   );
 };

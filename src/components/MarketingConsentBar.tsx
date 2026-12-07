@@ -3,9 +3,8 @@ import { Button } from "@/components/ui/button";
 // Accept and Decline look identical on purpose. A slim bar; the page leaves room under it, so it never covers the form. The Meta pixel only loads after "Accept".
 const buttonClass = "min-h-10 flex-1 bg-primary px-6 font-bold text-background hover:bg-primary/90 sm:flex-none";
 
-export const MarketingConsentBar = ({ onChoose, hidden = false }: { onChoose: (choice: "granted" | "denied") => void; hidden?: boolean }) => (
+export const MarketingConsentBar = ({ onChoose }: { onChoose: (choice: "granted" | "denied") => void }) => (
   <div
-    hidden={hidden}
     role="region"
     aria-label="Advertising measurement choice"
     className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card px-4 py-3 shadow-book sm:px-6 sm:py-4"
