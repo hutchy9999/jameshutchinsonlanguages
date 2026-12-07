@@ -155,6 +155,7 @@ const ThirtyDays = () => {
         </section>
         <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-7 text-sm text-muted-foreground">
           <span>James Hutchinson Languages</span>
+          <Link to="/privacy" className="inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Privacy</Link>
         </footer>
       </div>
       {/* Kept in the page but visually hidden; consent is assumed (see ASSUME_CONSENT in metaPixel.ts). */}
